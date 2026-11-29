@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfólio de Noemi Araujo Baptista Fidelis — Atendimento e Relacionamento com o Cliente, Excel e Desenvolvimento Web em formação (Paciência, Rio de Janeiro - RJ).">
+  <title>Noemi Araujo Baptista Fidelis | Relacionamento com o Cliente &amp; Web</title>
+
+  <!-- Google Fonts: Fraunces (Títulos Editoriais) & Plus Jakarta Sans (Corpo Limpo e Humano) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM — CARVÃO PROFUNDO, GRAFITE AQUECIDO, DOURADO & TERRACOTA
+       ========================================================================== */
+    :root {
+      /* Superfícies & Fundos */
+      --bg-charcoal: #141312;
+      --bg-graphite: #1E1C1A;
+      --bg-graphite-elevated: #262320;
+      --bg-footer: #0E0D0C;
+      --border-subtle: rgba(212, 163, 89, 0.22);
+      --border-muted: rgba(245, 240, 232, 0.1);
+
+      /* Cores de Destaque */
+      --gold: #D4A359;
+      --gold-bright: #E3B874;
+      --gold-soft: rgba(212, 163, 89, 0.14);
+      --terracotta: #C86D51;
+      --terracotta-hover: #B45B40;
+      --terracotta-soft: rgba(200, 109, 81, 0.16);
+
+      /* Tipografia (Alto Contraste em Fundo Escuro) */
+      --text-primary: #F5F0E8;
+      --text-secondary: #C8BFB2;
+      --text-tertiary: #9C9285;
+
+      /* Tipografia */
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Elevação, Bordas & Transições */
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.28);
+      --shadow-card-hover: 0 16px 38px rgba(0, 0, 0, 0.42);
+      --transition: all 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       RESET & BASE
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg-charcoal);
+      background-image: radial-gradient(rgba(212, 163, 89, 0.06) 1px, transparent 1px);
+      background-size: 26px 26px;
+      color: var(--text-primary);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    ul, ol {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* ==========================================================================
+       BOTÕES PADRONIZADOS
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.8rem 1.3rem;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-sans);
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: var(--transition);
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-terracotta {
+      background-color: var(--terracotta);
+      color: #FFFDF9;
+      box-shadow: 0 6px 18px rgba(200, 109, 81, 0.25);
+    }
+
+    .btn-terracotta:hover {
+      background-color: var(--terracotta-hover);
+      box-shadow: 0 10px 24px rgba(200, 109, 81, 0.36);
+    }
+
+    .btn-gold {
+      background-color: var(--gold);
+      color: #141312;
+      box-shadow: 0 6px 18px rgba(212, 163, 89, 0.2);
+    }
+
+    .btn-gold:hover {
+      background-color: var(--gold-bright);
+    }
+
+    .btn-ghost {
+      background-color: var(--bg-graphite);
+      border-color: var(--border-subtle);
+      color: var(--text-primary);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--bg-graphite-elevated);
+      border-color: var(--gold);
+    }
+
+    .btn-sm {
+      padding: 0.45rem 0.75rem;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+
+    /* ==========================================================================
+       1. NAVBAR FIXA & ELEGANTE
+       ========================================================================== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(20, 19, 18, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 4.5rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--gold), var(--terracotta));
+      box-shadow: 0 0 0 4px var(--gold-soft);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .nav-link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.2s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--gold-bright);
+    }
+
+    .mobile-toggle {
+      display: none;
+      background: var(--bg-graphite);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 0.8rem;
+      padding: 1rem 1.5rem 1.5rem;
+      background-color: var(--bg-graphite);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       2. HERO / APRESENTAÇÃO
+       ========================================================================== */
+    .hero {
+      padding: 4.5rem 0 4.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+      background:
+        radial-gradient(circle at 85% 15%, rgba(212, 163, 89, 0.1), transparent 45%),
+        radial-gradient(circle at 10% 80%, rgba(200, 109, 81, 0.08), transparent 45%);
+    }
+
+    .location-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      background-color: var(--gold-soft);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-bright);
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 1.35rem;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.8vw, 3.35rem);
+      font-weight: 700;
+      line-height: 1.14;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-role {
+      font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+      font-weight: 600;
+      color: var(--terracotta);
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-copy {
+      max-width: 700px;
+      font-size: 1.04rem;
+      color: var(--text-secondary);
+      margin-bottom: 1.85rem;
+    }
+
+    .contact-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.55rem 0.85rem 0.55rem 1rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-graphite);
+      border: 1px solid var(--border-muted);
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .contact-chip strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .copy-mini {
+      background-color: rgba(212, 163, 89, 0.14);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-bright);
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .copy-mini:hover {
+      background-color: var(--gold);
+      color: #141312;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    /* ==========================================================================
+       SEÇÕES & CABEÇALHOS
+       ========================================================================== */
+    .section {
+      padding: 4.5rem 0;
+      border-bottom: 1px solid var(--border-muted);
+    }
+
+    .section-header {
+      margin-bottom: 2.5rem;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 0.45rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 3.2vw, 2.2rem);
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.22;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-lead {
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    /* ==========================================================================
+       CARDS PADRONIZADOS EM GRAFITE AQUECIDO
+       ========================================================================== */
+    .card {
+      background-color: var(--bg-graphite);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-card);
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: rgba(212, 163, 89, 0.45);
+      box-shadow: var(--shadow-card-hover);
+    }
+
+    /* ==========================================================================
+       3. SOBRE MIM (VISÃO HUMANA + NOVA FASE TECH)
+       ========================================================================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.9fr;
+      gap: 1.5rem;
+    }
+
+    .about-prose p + p {
+      margin-top: 1rem;
+    }
+
+    .about-prose p {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+    }
+
+    .about-highlight-box {
+      background-color: var(--bg-graphite-elevated);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--terracotta);
+      border-radius: var(--radius-md);
+      padding: 1.65rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .about-highlight-title {
+      font-family: var(--font-display);
+      font-size: 1.18rem;
+      color: var(--gold-bright);
+      margin-bottom: 0.5rem;
+    }
+
+    .about-highlight-box p {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .mini-pillars {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-muted);
+      font-size: 0.88rem;
+      color: var(--text-primary);
+    }
+
+    .mini-pillars li {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .dot-gold {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--gold);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       4. EXPERIÊNCIA PROFISSIONAL (TIMELINE / CARDS)
+       ========================================================================== */
+    .exp-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .exp-card {
+      border-left: 3px solid var(--gold);
+    }
+
+    .exp-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .exp-role {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .exp-company {
+      color: var(--terracotta);
+      font-weight: 600;
+      font-size: 0.96rem;
+    }
+
+    .exp-period {
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      background-color: var(--gold-soft);
+      border: 1px solid var(--border-subtle);
+      color: var(--gold-bright);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .exp-desc {
+      color: var(--text-secondary);
+      font-size: 0.96rem;
+    }
+
+    /* ==========================================================================
+       5. PROJETO EM DESTaque — AFRO ENCANTO
+       ========================================================================== */
+    .project-card {
+      background-color: var(--bg-graphite);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+
+    .project-header {
+      padding: 2rem 2.25rem;
+      background: linear-gradient(125deg, rgba(212, 163, 89, 0.12), rgba(200, 109, 81, 0.1));
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .project-badge {
+      display: inline-block;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background-color: var(--terracotta-soft);
+      border: 1px solid rgba(200, 109, 81, 0.4);
+      color: #F29C81;
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-bottom: 0.7rem;
+    }
+
+    .project-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 3vw, 1.95rem);
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .project-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.98rem;
+      max-width: 720px;
+    }
+
+    .project-body {
+      padding: 2rem 2.25rem;
+    }
+
+    .project-columns {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .project-box {
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--border-muted);
+      border-radius: var(--radius-md);
+      padding: 1.35rem;
+    }
+
+    .project-box h4 {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      color: var(--gold-bright);
+      margin-bottom: 0.55rem;
+    }
+
+    .project-box p, .project-box li {
+      font-size: 0.91rem;
+      color: var(--text-secondary);
+    }
+
+    .project-box ul {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .tag {
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-muted);
+    }
+
+    /* ==========================================================================
+       6. FORMAÇÃO, CURSOS E COMPETÊNCIAS
+       ========================================================================== */
+    .edu-skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+
+    .card-heading {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      color: var(--gold-bright);
+      margin-bottom: 1.15rem;
+    }
+
+    .info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .info-item {
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-muted);
+    }
+
+    .info-item:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .info-item strong {
+      display: block;
+      color: var(--text-primary);
+      font-size: 0.96rem;
+      font-weight: 600;
+    }
+
+    .info-item span {
+      color: var(--text-secondary);
+      font-size: 0.88rem;
+    }
+
+    .comp-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .comp-chip {
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-charcoal);
+      border: 1px solid var(--border-muted);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    /* ==========================================================================
+       7. RODAPÉ
+       ========================================================================== */
+    .footer {
+      background-color: var(--bg-footer);
+      padding: 3.75rem 0 2.5rem;
+      color: var(--text-secondary);
+    }
+
+    .footer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border-muted);
+    }
+
+    .footer-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      color: var(--text-primary);
+      margin-bottom: 0.35rem;
+    }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.84rem;
+      color: var(--text-tertiary);
+    }
+
+    /* Toast de Notificação */
+    .toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      z-index: 200;
+      background-color: var(--bg-graphite-elevated);
+      color: var(--text-primary);
+      border: 1px solid var(--gold);
+      padding: 0.8rem 1.2rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 600;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: var(--transition);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       RESPONSIVIDADE
+       ========================================================================== */
+    @media (max-width: 900px) {
+      .about-grid,
+      .project-columns,
+      .edu-skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .nav-links {
+        display: none;
+      }
+
+      .mobile-toggle {
+        display: inline-flex;
+      }
+
+      .hero {
+        padding: 3.5rem 0 3.75rem;
+      }
+
+      .project-header,
+      .project-body {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 1. NAVBAR -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="#apresentacao" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        Noemi Baptista Fidelis
+      </a>
+
+      <nav aria-label="Navegação principal" class="nav-links">
+        <a href="#sobre" class="nav-link">Sobre Mim</a>
+        <a href="#experiencia" class="nav-link">Experiência</a>
+        <a href="#projeto" class="nav-link">Projeto</a>
+        <a href="#formacao" class="nav-link">Formação &amp; Skills</a>
+        <a href="https://www.linkedin.com/in/seu-perfil-aqui" target="_blank" rel="noopener noreferrer" class="btn btn-gold btn-sm">
+          LinkedIn
+        </a>
+      </nav>
+
+      <button id="mobile-toggle" class="mobile-toggle" type="button" aria-label="Abrir menu" aria-expanded="false">
+        <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer">
+      <a href="#sobre" class="nav-link">Sobre Mim</a>
+      <a href="#experiencia" class="nav-link">Experiência</a>
+      <a href="#projeto" class="nav-link">Projeto</a>
+      <a href="#formacao" class="nav-link">Formação &amp; Skills</a>
+      <a href="https://www.linkedin.com/in/seu-perfil-aqui" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+        Conectar no LinkedIn
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 2. HERO / APRESENTAÇÃO -->
+    <section id="apresentacao" class="hero">
+      <div class="container">
+        <div class="location-pill">
+          <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          Paciência, Rio de Janeiro - RJ
+        </div>
+
+        <h1 class="hero-title">Noemi Araujo Baptista Fidelis</h1>
+
+        <p class="hero-role">
+          Atendimento &amp; Relacionamento com o Cliente | Desenvolvedora Web em Formação
+        </p>
+
+        <p class="hero-copy">
+          Unindo escuta ativa, negociação e resolução prática de demandas com novos estudos em programação e Excel básico/intermediário para criar soluções que facilitam a vida das pessoas.
+        </p>
+
+        <!-- Contato direto com copiar fácil -->
+        <div class="contact-strip">
+          <div class="contact-chip">
+            <span>E-mail:</span>
+            <strong>Noemiaraujo45@gmail.com</strong>
+            <button type="button" class="copy-mini" data-copy="Noemiaraujo45@gmail.com" data-label="E-mail copiado!">
+              Copiar
+            </button>
+          </div>
+
+          <div class="contact-chip">
+            <span>Telefone / WhatsApp:</span>
+            <strong>(21) 97596-8429</strong>
+            <button type="button" class="copy-mini" data-copy="(21) 97596-8429" data-label="Telefone copiado!">
+              Copiar
+            </button>
+          </div>
+        </div>
+
+        <!-- Botões principais -->
+        <div class="hero-actions">
+          <a href="#projeto" class="btn btn-terracotta">
+            Ver Projetos
+          </a>
+          <a href="https://www.linkedin.com/in/seu-perfil-aqui" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+            Conectar no LinkedIn
+          </a>
+          <a href="mailto:Noemiaraujo45@gmail.com?subject=Contato%20pelo%20Portf%C3%B3lio%20-%20Noemi%20Fidelis" class="btn btn-ghost">
+            Enviar E-mail
+          </a>
+          <a href="https://wa.me/5521975968429?text=Ol%C3%A1%20Noemi%2C%20vi%20seu%20portf%C3%B3lio%20e%20gostaria%20de%20conversar!" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            Chamar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SOBRE MIM -->
+    <section id="sobre" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Sobre Mim</span>
+          <h2 class="section-title">Cuidar de quem está do outro lado e construir caminhos mais simples</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="card about-prose">
+            <p>
+              Ao longo das minhas experiências em atendimento receptivo, suporte técnico, operação de caixa e relacionamento por WhatsApp, aprendi que cada pessoa chega com uma história e uma urgência diferente. Ouvir com calma, explicar sem complicar e negociar com respeito faz toda a diferença para resolver o problema de verdade.
+            </p>
+            <p>
+              Hoje, estou somando essa vivência humana ao curso de programação e ao Excel básico/intermediário. O Excel me ajuda a organizar informações, acompanhar rotinas e enxergar dados com clareza; a programação me permite tirar do papel ideias simples que tornam o atendimento e o dia a dia mais leves.
+            </p>
+          </div>
+
+          <aside class="about-highlight-box">
+            <div>
+              <h3 class="about-highlight-title">O que une minha prática</h3>
+              <p>
+                Não acredito em tecnologia distante das pessoas. Gosto de observar onde o processo trava — seja na fila, na planilha ou na troca de mensagens — e buscar um jeito mais claro de resolver.
+              </p>
+            </div>
+
+            <ul class="mini-pillars">
+              <li>
+                <span class="dot-gold" aria-hidden="true"></span>
+                <span>Escuta ativa, empatia e negociação respeitosa</span>
+              </li>
+              <li>
+                <span class="dot-gold" aria-hidden="true"></span>
+                <span>Organização de informações com Excel básico/intermediário</span>
+              </li>
+              <li>
+                <span class="dot-gold" aria-hidden="true"></span>
+                <span>Construção de páginas e fluxos web em evolução</span>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. EXPERIÊNCIA PROFISSIONAL -->
+    <section id="experiencia" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Trajetória</span>
+          <h2 class="section-title">Experiência Profissional</h2>
+          <p class="section-lead">
+            Vivência prática em relacionamento com o cliente, suporte, negociação, vendas e rotinas de loja.
+          </p>
+        </div>
+
+        <div class="exp-list">
+          <article class="card exp-card">
+            <div class="exp-top">
+              <div>
+                <h3 class="exp-role">Especialista Relacionamento Cliente I</h3>
+                <span class="exp-company">Atento Brasil (Produto Vivo)</span>
+              </div>
+              <span class="exp-period">Ago/2025 – Mar/2026</span>
+            </div>
+            <p class="exp-desc">
+              Atendimento receptivo, suporte técnico, registro detalhado de atendimentos, informe de pagamentos, negociação com clientes inadimplentes e atuação com foco em metas e satisfação.
+            </p>
+          </article>
+
+          <article class="card exp-card">
+            <div class="exp-top">
+              <div>
+                <h3 class="exp-role">Operadora de Caixa</h3>
+                <span class="exp-company">Bal Modas Ltda</span>
+              </div>
+              <span class="exp-period">Mar/2025 – Jun/2025</span>
+            </div>
+            <p class="exp-desc">
+              Atendimento cordial ao cliente, operação de PDV, organização do espaço de trabalho e apoio constante à equipe na rotina da loja.
+            </p>
+          </article>
+
+          <article class="card exp-card">
+            <div class="exp-top">
+              <div>
+                <h3 class="exp-role">Operadora de Caixa</h3>
+                <span class="exp-company">GMA Parafusos</span>
+              </div>
+              <span class="exp-period">Jan/2024 – Abr/2024</span>
+            </div>
+            <p class="exp-desc">
+              Atendimento presencial, telefônico e via WhatsApp, operação do sistema C-Plus, cadastro, vendas e acompanhamento de controle de estoque.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. PROJETO EM DESTAQUE: AFRO ENCANTO -->
+    <section id="projeto" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Projeto Prático</span>
+          <h2 class="section-title">Sistema de Agendamento Online — AFRO ENCANTO</h2>
+          <p class="section-lead">
+            Um estudo de caso que conecta minha visão de atendimento ao cliente aos meus estudos de desenvolvimento web.
+          </p>
+        </div>
+
+        <article class="project-card">
+          <div class="project-header">
+            <span class="project-badge">Estudo de Caso • Atendimento + Web</span>
+            <h3 class="project-title">AFRO ENCANTO — Agendamento para Salão de Tranças Afro</h3>
+            <p class="project-subtitle">
+              Proposta de agendamento online criada para tornar a escolha de serviços e horários mais clara e acolhedora, evitando idas e vindas confusas nas mensagens.
+            </p>
+          </div>
+
+          <div class="project-body">
+            <div class="project-columns">
+              <div class="project-box">
+                <h4>O que precisava melhorar</h4>
+                <p>
+                  Quando a cliente precisa perguntar tudo aos poucos por mensagem, o atendimento demora, gera dúvida sobre disponibilidade e pode fazer a pessoa desistir no meio do caminho.
+                </p>
+              </div>
+
+              <div class="project-box">
+                <h4>Como o projeto resolve</h4>
+                <ul>
+                  <li>• Apresentação clara dos serviços e horários disponíveis.</li>
+                  <li>• Fluxo simples para montar o pedido sem enrolação.</li>
+                  <li>• Envio organizado para o WhatsApp com os dados escolhidos.</li>
+                  <li>• Estrutura pensada para apoiar a agenda e o painel administrativo.</li>
+                </ul>
+              </div>
+
+              <div class="project-box">
+                <h4>Olhar de atendimento</h4>
+                <p>
+                  Mais clareza na informação, menos espera para agendar e uma transição natural para o WhatsApp quando o contato humano acontece — mantendo a agenda organizada.
+                </p>
+              </div>
+            </div>
+
+            <div class="project-tags">
+              <span class="tag">HTML5</span>
+              <span class="tag">CSS3</span>
+              <span class="tag">JavaScript</span>
+              <span class="tag">Integração WhatsApp</span>
+              <span class="tag">Organização de Agenda</span>
+              <span class="tag">Experiência do Cliente</span>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://github.com/seu-usuario-aqui/afro-encanto" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+                Ver Repositório no GitHub
+              </a>
+              <a href="https://seu-usuario-aqui.github.io/afro-encanto" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                Abrir Demonstração
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. FORMAÇÃO, CURSOS E COMPETÊNCIAS -->
+    <section id="formacao" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">Base &amp; Evolução</span>
+          <h2 class="section-title">Formação, Cursos e Competências</h2>
+        </div>
+
+        <div class="edu-skills-grid">
+          <!-- Formação & Cursos -->
+          <div class="card">
+            <h3 class="card-heading">Formação e Cursos</h3>
+            <ul class="info-list">
+              <li class="info-item">
+                <strong>Ensino Médio Completo</strong>
+                <span>Formação básica concluída</span>
+              </li>
+              <li class="info-item">
+                <strong>Curso de Programação (em andamento)</strong>
+                <span>Prática de desenvolvimento web, lógica e construção de projetos</span>
+              </li>
+              <li class="info-item">
+                <strong>Excel Básico / Intermediário</strong>
+                <span>Organização de planilhas, tabelas e acompanhamento de dados</span>
+              </li>
+              <li class="info-item">
+                <strong>Gestão de Pessoas — SENAT (20h, 2026)</strong>
+                <span>Relacionamento interpessoal, comunicação e trabalho em equipe</span>
+              </li>
+              <li class="info-item">
+                <strong>Informática Avançada — CBF Cursos</strong>
+                <span>Pacote Office e Windows 2013</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Competências -->
+          <div class="card">
+            <h3 class="card-heading">Competências</h3>
+            <div class="comp-chips">
+              <span class="comp-chip">Atendimento ao cliente</span>
+              <span class="comp-chip">Comunicação clara, empática e profissional</span>
+              <span class="comp-chip">Negociação</span>
+              <span class="comp-chip">Resolução de demandas</span>
+              <span class="comp-chip">Proatividade e foco em resultado</span>
+              <span class="comp-chip">Trabalho em equipe</span>
+              <span class="comp-chip">Organização e cumprimento de metas</span>
+              <span class="comp-chip">Atendimento multicanal &amp; WhatsApp</span>
+              <span class="comp-chip">Excel básico/intermediário</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. RODAPÉ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <h2 class="footer-title">Noemi Araujo Baptista Fidelis</h2>
+          <p>Paciência, Rio de Janeiro - RJ • Noemiaraujo45@gmail.com • (21) 97596-8429</p>
+        </div>
+
+        <div class="hero-actions" style="margin-bottom: 0;">
+          <a href="https://www.linkedin.com/in/noemi-baptista-90b3681a9" target="_blank" rel="noopener noreferrer" class="btn btn-gold">
+            LinkedIn
+          </a>
+          <a href="https://github.com/Noemibap/Portif-lio1/new/main" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 Noemi Araujo Baptista Fidelis</span>
+        <span>Portfólio em HTML5, CSS3 e JavaScript puro</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast de Confirmação -->
+  <div id="toast" class="toast" role="status" aria-live="polite">Copiado!</div>
+
+  <script>
+    // Menu mobile
+    const mobileToggle = document.getElementById('mobile-toggle');
+    const mobileDrawer = document.getElementById('mobile-drawer');
+
+    mobileToggle.addEventListener('click', () => {
+      const expanded = mobileDrawer.classList.toggle('open');
+      mobileToggle.setAttribute('aria-expanded', String(expanded));
+    });
+
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileDrawer.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Copiar e-mail ou telefone com feedback visual
+    const toast = document.getElementById('toast');
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2500);
+    }
+
+    document.querySelectorAll('.copy-mini').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const value = btn.getAttribute('data-copy');
+        const label = btn.getAttribute('data-label') || 'Copiado!';
+
+        try {
+          const tempInput = document.createElement('input');
+          tempInput.value = value;
+          document.body.appendChild(tempInput);
+          tempInput.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempInput);
+          showToast(label);
+        } catch (err) {
+          console.error('Falha ao copiar:', err);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
+```[cite: 1]
